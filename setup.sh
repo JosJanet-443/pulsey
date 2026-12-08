@@ -138,7 +138,7 @@ if ! command -v ptyxis >/dev/null 2>&1 &&
 fi
 
 say "Setup completed on $(hostname)."
-printf 'Run this same script on the OTHER computer, entering this machine'\\''s Tailscale IP and Linux username.\\n'
+printf '%s\n' "Run this same script on the OTHER computer, entering this machine's Tailscale IP and Linux username."
 printf 'Run this script again here after the other computer is configured, to finish SSH key exchange.\\n'
 printf 'After BOTH computers are configured, run: source ~/.bashrc && pulse\\n'
 printf 'Both computers must stay connected to Tailscale and logged into their desktop sessions.\\n'
