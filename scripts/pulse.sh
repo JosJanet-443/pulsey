@@ -6,7 +6,7 @@ TARGET="${1:-${PULSE_PEER:-}}"
 PORT="${PULSE_PORT:-54321}"
 PYTHON="${PULSE_PYTHON:-python3}"
 
-if [[ -z "$TARGET" ]]; then
+  "$TARGET" "bash -lc '\$HOME/pulse-board/scripts/pop.sh; exec sleep infinity'" &
   echo "Usage: pulse.sh <ssh-host-alias> (or set PULSE_PEER)" >&2
   exit 2
 fi
