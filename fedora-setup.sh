@@ -195,7 +195,8 @@ if [[ -n "$SESSION_PID" && -r "/proc/$SESSION_PID/environ" ]]; then
     esac
   done < <(tr '\0' '\n' < "/proc/$SESSION_PID/environ")
 fi
-if [[ -z "$DISPLAY" ]]; then
+DISPLAY_VALUE="$(printenv DISPLAY || true)"
+if [[ -z "$DISPLAY_VALUE" ]]; then
   echo "No active XFCE desktop. Log into Kali's graphical desktop and retry." >&2
   exit 1
 fi
