@@ -158,4 +158,4 @@ printf 'Kali SSH alias:      %s\n' "$ALIAS"
 printf '\nNEXT TIME: open a terminal and run only: pulse\n'
 printf 'For this terminal now, run: source ~/.bashrc && pulse\n'
 printf '\nKeep Tailscale connected on both machines. Kali must be powered on and logged in to its desktop for its popup window.\n'
-printf 'If the popup does not appear, run on Kali: ssh pulse-peer is not the fix; check the Kali desktop session and scripts/pop.sh.\n'
+printf 'If the popup does not appear, check that Kali is logged into its graphical desktop and that its scripts/pop.sh can launch a terminal.\\n'
