@@ -3,6 +3,12 @@
 # Run once: curl -fsSL https://raw.githubusercontent.com/JosJanet-443/pulsey/main/fedora-setup.sh | bash
 set -Eeuo pipefail
 
+# The script is commonly piped from curl; keep interactive answers on the terminal.
+if [[ ! -t 0 ]]; then
+  [[ -r /dev/tty ]] || { printf "PULSE setup needs an interactive terminal.\\n" >&2; exit 1; }
+  exec </dev/tty
+fi
+
 REPO="https://github.com/JosJanet-443/pulsey.git"
 DEST="$HOME/pulse-board"
 KEY="$HOME/.ssh/pulse_board_ed25519"
@@ -42,7 +48,8 @@ if ! command -v tailscale >/dev/null 2>&1; then
   curl -fsSL https://tailscale.com/install.sh | sh
 fi
 sudo systemctl enable --now tailscaled
-if ! tailscale status >/dev/null 2>&1; then
+TS_IP_CHECK="$(tailscale ip -4 2>/dev/null || true)"
+if [[ -z "$TS_IP_CHECK" ]]; then
   warn "This Fedora machine is not signed in to Tailscale yet."
   say "A Tailscale login link will appear. Open it, sign in to the SAME tailnet as Kali, then return here."
   sudo tailscale up
