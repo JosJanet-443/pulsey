@@ -181,6 +181,16 @@ fi
 POP
 chmod 700 "$DEST/scripts/pop.sh"
 
+# If Fedora is already paired and has PULSE installed, install the same
+# desktop-aware popup helper there so either computer can initiate a session.
+if ssh -o BatchMode=yes -o ConnectTimeout=5 pulse-peer 'test -d "$HOME/pulse-board/scripts"'; then
+  say "Installing the desktop-aware popup helper on Fedora too."
+  scp -q "$DEST/scripts/pop.sh" pulse-peer:pulse-board/scripts/pop.sh
+  ssh -o BatchMode=yes pulse-peer 'chmod 700 "$HOME/pulse-board/scripts/pop.sh"'
+else
+  warn "Fedora popup helper will be deployed after Fedora is paired. Rerun this installer once Fedora setup is complete."
+fi
+
 STEP="launcher and final checks"
 say "Installing globally available pulse command."
 bash "$DEST/install.sh"
